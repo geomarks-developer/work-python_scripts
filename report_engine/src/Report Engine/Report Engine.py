@@ -48,6 +48,8 @@ host = config["oracle"]["host"]
 port = config["oracle"]["port"]
 service_name = config["oracle"]["service_name"]
 
+engine = None
+
 try:
 
     engine = create_engine(

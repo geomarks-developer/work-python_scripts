@@ -35,11 +35,6 @@ exports/
 *.xls
 *.csv
 
-# Databases
-*.db
-*.sqlite
-*.sqlite3
-
 # Python
 __pycache__/
 *.pyc
@@ -47,3 +42,16 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+
+# Email files
+*.eml
+*.msg
