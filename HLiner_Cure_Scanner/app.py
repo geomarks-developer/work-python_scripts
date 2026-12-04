@@ -128,7 +128,7 @@ refresh_seconds = st.sidebar.number_input(
     "Refresh Interval (Seconds)",
     min_value=10,
     max_value=600,
-    value=300,
+    value=60,
     step=10
 )
 
@@ -136,7 +136,7 @@ min_cure_hours = st.sidebar.number_input(
     "Minimum Cure Time (Hours)",
     min_value=0.5,
     max_value=24.0,
-    value=1.0,
+    value=2.0,
     step=0.5
 )
 
@@ -144,7 +144,7 @@ max_cure_hours = st.sidebar.number_input(
     "Maximum Cure Time (Hours)",
     min_value=1.0,
     max_value=48.0,
-    value=2.0,
+    value=7.0,
     step=0.5
 )
 
