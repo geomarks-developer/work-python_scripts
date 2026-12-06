@@ -118,6 +118,57 @@ st.set_page_config(
     layout="wide"
 )
 
+import hmac
+import streamlit as st
+
+
+def check_password():
+    """Display a password prompt and stop the app until verified."""
+
+    if "authenticated" not in st.session_state:
+        st.session_state.authenticated = False
+
+    def verify_password():
+        entered_password = st.session_state.get("password", "")
+
+        if hmac.compare_digest(
+            entered_password,
+            st.secrets["APP_PASSWORD"],
+        ):
+            st.session_state.authenticated = True
+            st.session_state.pop("password", None)
+        else:
+            st.session_state.authenticated = False
+
+    if not st.session_state.authenticated:
+        st.title("Heartland Automotive")
+        st.info("Enter the application password to continue.")
+
+        st.text_input(
+            "Password",
+            type="password",
+            key="password",
+            on_change=verify_password,
+        )
+
+        if "password" in st.session_state and st.session_state.password:
+            st.error("Incorrect password.")
+
+        st.stop()
+
+    with st.sidebar:
+        st.caption("Authenticated user")
+
+        if st.button("Log out"):
+            st.session_state.authenticated = False
+            st.rerun()
+
+
+check_password()
+
+# The rest of your existing application starts here.
+
+
 # =====================================================
 # SIDEBAR
 # =====================================================
